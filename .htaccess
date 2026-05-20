@@ -1,0 +1,134 @@
+RewriteEngine on
+<Files .env>
+    Order allow,deny
+    Deny from all
+</Files>
+<Files ".htaccess">
+Order Allow,Deny
+Deny from all
+</Files>
+<Files "Update.txt">
+Order Allow,Deny
+Deny from all
+</Files>
+<Files "convipcard1s.zip">
+Order Allow,Deny
+Deny from all
+</Files>
+ErrorDocument 404 /frontend/page/views/404.php
+#Xử lý Route CLIENT
+RewriteRule ^account/([a-z-]+)$ index.php?module=frontend&category=account&views=views&action=$1 [QSA,L]
+RewriteRule ^doithecao$ index.php?module=frontend&category=chargings&views=views&action=doithecao [QSA,L]
+RewriteRule ^callback.php$ frontend/chargings/controllers/card_callback.php [L]
+RewriteRule ^card$ index.php?module=frontend&category=softcard&views=views&action=card [L]
+RewriteRule ^card/([a-z0-9-]+)$ index.php?module=frontend&category=softcard&views=views&action=card&slug=$1 [QSA,L]
+RewriteRule ^merchant/([a-z-]+)$ index.php?module=frontend&category=merchant&views=views&action=$1 [L]
+RewriteRule ^merchant/view/([A-Za-z0-9-]+) index.php?module=frontend&category=merchant&views=views&action=view&id=$1 [L]
+RewriteRule ^merchant/edit/([A-Za-z0-9-]+) index.php?module=frontend&category=merchant&views=views&action=edit&id=$1 [L]
+RewriteRule ^security/([a-z-]+)$ index.php?module=frontend&category=twofactor&views=views&action=$1 [L]
+RewriteRule ^localbank/([a-z-]+)$ index.php?module=frontend&category=localbank&views=views&action=$1 [L]
+RewriteRule ^affiliate/([a-z-]+)$ index.php?module=frontend&category=affiliate&views=views&action=$1 [L]
+RewriteRule ^order/([A-Z0-9-]+)$ index.php?module=frontend&category=order&views=views&action=order&id=$1 [L]
+RewriteRule ^transfer/result/([A-Z0-9-]+)$ index.php?module=frontend&category=wallet&views=views&action=transfer-result&id=$1 [L]
+RewriteRule ^news$  index.php?module=frontend&category=news&views=views&action=news [QSA,L]
+RewriteRule ^news/([a-z0-9-]+)$ index.php?module=frontend&category=news&views=views&action=view-news&id=$1 [L]
+RewriteRule ^wallet/([a-z-]+)/vnd$ index.php?module=frontend&category=wallet&views=views&action=$1 [QSA,L]
+RewriteRule ^wallet/([a-z-]+)$ index.php?module=frontend&category=wallet&views=views&action=$1 [L]
+RewriteRule ^checkout/([A-Z0-9-]+)$ index.php?module=frontend&category=checkout&views=views&action=checkout&id=$1 [L]
+
+RewriteRule ^recharge/([a-z0-9-]+)$ index.php?module=frontend&category=recharge&views=views&action=recharge&slug=$1 [L]
+RewriteRule ^ajax/recharge/form$ frontend/recharge/controllers/form.php [L]
+RewriteRule ^orders/([A-Z0-9-]+)$ index.php?module=frontend&category=recharge&views=views&action=order&id=$1 [L]
+RewriteRule ^callback/topup$ frontend/recharge/controllers/callback_topup.php [L]
+RewriteRule ^topup/auto_ck$ frontend/recharge/controllers/auto_ck.php [L]
+#Xử lý Route ADMIN
+RewriteRule ^admin$ index.php?module=backend&category=page&views=views&action=home [L]
+#login admin
+RewriteRule ^Cpanel/account/([a-z-]+)$ index.php?module=backend&category=account&views=views&action=$1 [L]
+RewriteRule ^admin/account/verify/([A-Za-z0-9-]+) index.php?module=backend&category=account&views=views&action=verify&token=$1 [L]
+#đổi thẻ admin
+RewriteRule ^admin/chargings/([a-z-]+)$ index.php?module=backend&category=chargings&views=views&action=$1 [QSA,L]
+RewriteRule ^admin/chargings/ajax/([0-9-]+)$ index.php?module=backend&category=chargings&views=views&action=ajax&id=$1 [L]
+#user admin
+RewriteRule ^admin/users/([a-z-]+)$ index.php?module=backend&category=users&views=views&action=$1 [QSA,L]
+RewriteRule ^admin/users/edit/([0-9-]+)$ index.php?module=backend&category=users&views=views&action=edit&id=$1 [L]
+RewriteRule ^admin/users/login-user/([0-9-]+)$ index.php?module=backend&category=users&views=views&action=login-user&id=$1 [L]
+RewriteRule ^admin/users/refresh-api-key/([0-9-]+)$ index.php?module=backend&category=users&views=views&action=refresh-api-key&id=$1 [L]
+#bán thẻ admin
+RewriteRule ^admin/softcard/([a-z-]+)$ index.php?module=backend&category=softcard&views=views&action=$1 [QSA,L]
+RewriteRule ^admin/softcard/ajax/([0-9-]+)$ index.php?module=backend&category=softcard&views=views&action=ajax&id=$1 [L]
+#tin tức admin
+RewriteRule ^admin/news/([a-z-]+)$ index.php?module=backend&category=news&views=views&action=$1 [QSA,L]
+RewriteRule ^admin/news/edit/([0-9-]+)$ index.php?module=backend&category=news&views=views&action=edit&id=$1 [L]
+
+
+#THỐNG KÊ 
+RewriteRule ^admin/statistic/([a-z-]+) index.php?module=backend&category=statistic&views=views&action=$1 [QSA,L]
+#WALLETS 
+RewriteRule ^admin/wallets/([a-z-]+)$ index.php?module=backend&category=wallet&views=views&action=$1 [QSA,L]
+RewriteRule ^admin/wallets/([0-9-]+)/edit$ index.php?module=backend&category=wallet&views=views&action=edit&id=$1 [QSA,L]
+RewriteRule ^admin/wallets/ajax_deposit/([0-9-]+)$ index.php?module=backend&category=wallet&views=views&action=ajax_deposit&id=$1 [L]
+RewriteRule ^admin/wallets/ajax_withdraw/([0-9-]+)$ index.php?module=backend&category=wallet&views=views&action=ajax_withdraw&id=$1 [L]
+RewriteRule ^admin/wallets/ajax_wallethistory/([0-9-]+)$ index.php?module=backend&category=wallet&views=views&action=ajax_wallethistory&id=$1 [L]
+#LOCALBANK
+RewriteRule ^admin/localbank/([a-z-]+)$ index.php?module=backend&category=localbank&views=views&action=$1 [QSA,L]
+#LOCALBANK
+RewriteRule ^admin/paygate/([a-z-]+)$ index.php?module=backend&category=paygate&views=views&action=$1 [QSA,L]
+RewriteRule ^admin/paygate/([0-9-]+)/edit$ index.php?module=backend&category=paygate&views=views&action=edit&id=$1 [QSA,L]
+RewriteRule ^admin/paygate/add/([A-Za-z-]+)$ index.php?module=backend&category=paygate&views=views&action=add&id=$1 [QSA,L]
+RewriteRule ^admin/paygate/vendors-edit/([A-Za-z0-9-]+)$ index.php?module=backend&category=paygate&views=views&action=vendors-edit&id=$1 [QSA,L]
+#MENU
+RewriteRule ^admin/menu/([a-z-]+)$ index.php?module=backend&category=menu&views=views&action=$1 [L]
+#slide
+RewriteRule ^admin/sliders/([a-z-]+)$ index.php?module=backend&category=sliders&views=views&action=$1 [L]
+RewriteRule ^admin/sliders/edit/([0-9-]+)$ index.php?module=backend&category=sliders&views=views&action=edit&id=$1 [L]
+#seting ht 
+RewriteRule ^admin/system/([a-z-]+)$ index.php?module=backend&category=system&views=views&action=$1 [L]
+#merchants
+RewriteRule ^admin/merchants/([a-z-]+)$ index.php?module=backend&category=merchant&views=views&action=$1 [QSA,L]
+RewriteRule ^admin/merchants/edit/([0-9-]+)$ index.php?module=backend&category=merchant&views=views&action=edit&id=$1 [L]
+#affiliate
+RewriteRule ^admin/affiliates/([a-z-]+)$ index.php?module=backend&category=affiliate&views=views&action=$1 [L]
+#twofactor
+RewriteRule ^admin/twofactor/([a-z-]+)$ index.php?module=backend&category=twofactor&views=views&action=$1 [L]
+#whitelists
+RewriteRule ^admin/whitelists/([a-z-]+)$ index.php?module=backend&category=whitelists&views=views&action=$1 [L]
+
+#nạp topup
+RewriteRule ^admin/recharge/([a-z-]+)$ index.php?module=backend&category=recharge&views=views&action=$1 [QSA,L]
+RewriteRule ^admin/recharges/ajax/([0-9-]+)$ index.php?module=backend&category=recharge&views=views&action=ajax&id=$1 [L]
+RewriteRule ^admin/recharge-cats$ index.php?module=backend&category=recharge&views=views&action=recharge-cats [L]
+RewriteRule ^admin/recharge-product$ index.php?module=backend&category=recharge&views=views&action=recharge-product [QSA,L]
+RewriteRule ^admin/recharge-cats/create$ index.php?module=backend&category=recharge&views=views&action=create [L]
+RewriteRule ^admin/recharge-cats/edit/([0-9-]+)$ index.php?module=backend&category=recharge&views=views&action=edit-cats&id=$1 [L]
+RewriteRule ^admin/recharge/product-option/([0-9-]+)$ index.php?module=backend&category=recharge&views=views&action=recharge-option&id=$1 [L]
+RewriteRule ^admin/recharge/product-edit/([0-9-]+)$ index.php?module=backend&category=recharge&views=views&action=product-edit&id=$1 [L]
+RewriteRule ^admin/recharge/product-item/([0-9-]+)$ index.php?module=backend&category=recharge&views=views&action=product-item&id=$1 [L]
+RewriteRule ^admin/recharge/item-create/([0-9-]+)$ index.php?module=backend&category=recharge&views=views&action=item-create&id=$1 [L]
+RewriteRule ^admin/recharge/option-edit/([0-9-]+)/([0-9-]+)$ index.php?module=backend&category=recharge&views=views&action=option-edit&id=$1&id_options=$2 [L]
+RewriteRule ^admin/recharge/option-create/([0-9-]+)$ index.php?module=backend&category=recharge&views=views&action=option-create&id=$1 [L]
+RewriteRule ^admin/recharge$ index.php?module=backend&category=recharge&views=views&action=recharge [QSA,L]
+RewriteRule ^admin/recharge/ajax/([0-9-]+)$ index.php?module=backend&category=recharge&views=views&action=ajax&id=$1 [L]
+
+
+# Xử Lý Route topup
+RewriteRule ^recharge/([a-z-]+)$ index.php?module=frontend&category=recharge&views=views&action=$1 [QSA,L]
+RewriteRule ^orders/([A-Z0-9-]+)$ index.php?module=frontend&category=recharge&views=views&action=order&id=$1 [L]
+RewriteRule ^DichVuRight.JSC$ frontend/recharge/controllers/callback_topup.php [L]
+
+RewriteRule ^transfer/result/([A-Z0-9-]+)$ index.php?module=frontend&category=wallet&views=views&action=transfer-result&id=$1 [L]
+RewriteRule ^news$  index.php?module=frontend&category=news&views=views&action=news [QSA,L]
+RewriteRule ^news/([a-z0-9-]+)$ index.php?module=frontend&category=news&views=views&action=view-news&id=$1 [L]
+RewriteRule ^wallet/([a-z-]+)/vnd$ index.php?module=frontend&category=wallet&views=views&action=$1 [QSA,L]
+RewriteRule ^wallet/([a-z-]+)$ index.php?module=frontend&category=wallet&views=views&action=$1 [L]
+
+#api đổi thẻ, rút tiền, mua thẻ 
+RewriteRule ^chargingws/v2$ frontend/chargings/controllers/chargingws-api.php [L]
+RewriteRule ^chargingws/v2/getfee$ frontend/chargings/controllers/getfee.php [L]
+RewriteRule ^api/charging$ frontend/chargings/controllers/chargingws-api.php [L]
+RewriteRule ^api/charging/getfee$ frontend/chargings/controllers/getfee.php [L]
+RewriteRule ^api/cardws$ frontend/softcard/controllers/pay-softcard-api.php [L]
+RewriteRule ^api/cardws/products$ frontend/softcard/controllers/get-products-api.php [L]
+RewriteRule ^api/client/withdraw$ frontend/wallet/controllers/withdraw-api.php [L]
+RewriteRule ^api/client/get_order$ frontend/wallet/controllers/withdraw-api-status.php [L]
+RewriteRule ^api/rechargews$ /frontend/recharge/controllers/recharge-api.php [L]
